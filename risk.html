@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#d6b15e" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./styles.css" />
+    <title>GoldRisk Trader - Risk Calculator</title>
+  </head>
+  <body>
+    <div class="app">
+      <header>
+        <div class="brand">
+          <div class="brand-left">
+            <div class="brand-mark" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2l7 4v12l-7 4-7-4V6l7-4z" stroke="#f0d58a" stroke-width="2" />
+              </svg>
+            </div>
+            <div class="brand-title">
+              <strong>GoldRisk Trader</strong>
+              <span>Risk calculator (local)</span>
+            </div>
+          </div>
+          <div class="top-actions">
+            <button class="btn btn-ghost small" type="button" data-reset-risk>Reset</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="container">
+        <div class="card">
+          <h1>Lot Size by Risk %</h1>
+          <p class="subtitle">Simple lot sizing: risk money / stop loss distance.</p>
+
+          <div class="section-title">Inputs</div>
+          <form class="form" id="riskForm">
+            <div class="two-col grid">
+              <div class="field">
+                <label for="accountBalance">Account balance</label>
+                <input class="input money" id="accountBalance" type="number" step="any" placeholder="e.g. 1000" required />
+              </div>
+              <div class="field">
+                <label for="riskPercent">Risk %</label>
+                <input class="input" id="riskPercent" type="number" step="any" placeholder="e.g. 1" required />
+              </div>
+            </div>
+
+            <div class="two-col grid">
+              <div class="field">
+                <label for="stopLossPips">Stop loss distance (pips / points)</label>
+                <input class="input" id="stopLossPips" type="number" step="any" placeholder="e.g. 25" required />
+              </div>
+              <div class="field">
+                <label for="pipValuePerLot">Pip value per 1 lot</label>
+                <input class="input" id="pipValuePerLot" type="number" step="any" placeholder="e.g. 10" required />
+              </div>
+            </div>
+
+            <div class="two-col grid">
+              <div class="field">
+                <label for="lotStep">Lot step (round down)</label>
+                <input class="input" id="lotStep" type="number" step="any" value="0.01" />
+              </div>
+              <div class="field">
+                <label for="minLot">Minimum lot (optional)</label>
+                <input class="input" id="minLot" type="number" step="any" placeholder="e.g. 0.01" />
+              </div>
+            </div>
+          </form>
+
+          <div class="section-title">Result</div>
+          <div class="stats two-col">
+            <div class="stat-card">
+              <div class="label">Lot size</div>
+              <div class="value money" id="lotSizeOut">—</div>
+              <div class="trend small" id="lotSizeHint">—</div>
+            </div>
+            <div class="stat-card">
+              <div class="label">Risk money</div>
+              <div class="value money" id="riskMoneyOut">—</div>
+              <div class="trend small" id="riskMoneyHint">—</div>
+            </div>
+          </div>
+
+          <div class="note">
+            Formula: <code>lot = (balance * risk%/100) / (stopLoss * pipValuePerLot)</code>.
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <nav class="bottom-nav" aria-label="Primary">
+      <div class="bottom-nav-inner">
+        <a class="nav-link" data-nav-link href="./strategy.html" aria-label="Strategy">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 19V5h14v14H5z" stroke="#d6b15e" stroke-width="2" />
+            <path d="M8 12h8" stroke="#f0d58a" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <span>Strategy</span>
+        </a>
+        <a class="nav-link" data-nav-link href="./checklist.html" aria-label="Checklist">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M7 7h10M7 12h10M7 17h10" stroke="#f0d58a" stroke-width="2" stroke-linecap="round" />
+            <path d="M4 7l1 1 2-2" stroke="#d6b15e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Checklist</span>
+        </a>
+        <a class="nav-link" data-nav-link href="./journal.html" aria-label="Journal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M7 4h10a2 2 0 012 2v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6a2 2 0 012-2z" stroke="#d6b15e" stroke-width="2"/>
+            <path d="M9 8h6M9 12h6M9 16h4" stroke="#f0d58a" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span>Journal</span>
+        </a>
+        <a class="nav-link" data-nav-link href="./risk.html" aria-label="Risk Calculator">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2l10 20H2L12 2z" stroke="#d6b15e" stroke-width="2"/>
+            <path d="M12 9v4" stroke="#f0d58a" stroke-width="2" stroke-linecap="round"/>
+            <path d="M12 17h.01" stroke="#f0d58a" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <span>Risk</span>
+        </a>
+        <a class="nav-link" data-nav-link href="./dashboard.html" aria-label="Dashboard">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 13h4v7H4v-7zM10 3h4v17h-4V3zM16 9h4v11h-4V9z" stroke="#d6b15e" stroke-width="2"/>
+            <path d="M4 13h6" stroke="#f0d58a" stroke-width="2" stroke-linecap="round" opacity=".9"/>
+          </svg>
+          <span>Dashboard</span>
+        </a>
+      </div>
+    </nav>
+
+    <script type="module" src="./js/main.js"></script>
+    <script type="module" src="./js/risk.js"></script>
+  </body>
+</html>
+
